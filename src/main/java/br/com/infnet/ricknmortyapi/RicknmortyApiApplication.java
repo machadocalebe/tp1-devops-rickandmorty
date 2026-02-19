@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class RicknmortyApiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(RicknmortyApiApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(RicknmortyApiApplication.class, args);
+    }
 
 }
