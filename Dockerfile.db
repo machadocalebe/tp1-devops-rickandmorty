@@ -1,0 +1,6 @@
+# Usa a imagem exata solicitada na rubrica
+FROM postgres:17.8-alpine3.23
+
+# Copia o script DDL + inserts para a pasta mágica do Postgres
+# Tudo que cai nessa pasta é executado na PRIMEIRA vez que o banco sobe
+COPY dados/data.sql /docker-entrypoint-initdb.d/

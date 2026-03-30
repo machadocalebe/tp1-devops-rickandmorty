@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    container_name: ricknmorty-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ricknmorty
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    networks:
+      - ricknmorty-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: ricknmorty-api
+    ports:
+      - "8080:8080"
+    environment:
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/ricknmorty
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      - db
+    networks:
+      - ricknmorty-network
+
+networks:
+  ricknmorty-network:
+    driver: bridge
+
+volumes:
+  pgdata:
